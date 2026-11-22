@@ -47,7 +47,7 @@ export default function FilterChips({
           onClick={() => handleSelect(g.slug)}
           className={`rounded-full border px-3.5 py-2 text-[11px] font-semibold tracking-[0.08em] transition-colors ${
             active === g.slug
-              ? "border-accent bg-accent text-white"
+              ? "border-accent bg-accent-solid text-on-accent"
               : "border-line bg-paper text-ink hover:border-line-strong"
           }`}
         >

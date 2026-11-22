@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Footer } from "@/components/chrome";
 import ContactModal from "@/components/contact-modal";
 import LanguageToggle from "@/components/language-toggle";
+import ThemeToggle from "@/components/theme-toggle";
 import Reveal from "@/components/reveal";
 import { useLang } from "@/components/lang-context";
 import { t } from "@/lib/ui-strings";
@@ -262,6 +263,7 @@ export default function ForumClient() {
             <ContactModal trigger="link" />
             {/* Перемикач мови — на кожній сторінці: вибір спільний для
                 всього сайту (localStorage) і діє одразу. */}
+            <ThemeToggle compact />
             <LanguageToggle compact />
           </div>
         </div>
@@ -323,7 +325,7 @@ export default function ForumClient() {
                           onClick={() => setTopic(tp)}
                           className={`rounded-full border px-3.5 py-2 text-[11px] font-semibold tracking-[0.08em] transition-colors ${
                             topic === tp
-                              ? "border-accent bg-accent text-white"
+                              ? "border-accent bg-accent-solid text-on-accent"
                               : "border-line bg-paper text-ink hover:border-line-strong"
                           }`}
                         >
@@ -354,7 +356,7 @@ export default function ForumClient() {
                   <button
                     type="submit"
                     disabled={formState === "sending"}
-                    className="btn-wave-invert inline-flex h-12 items-center justify-center gap-3 bg-ink px-7 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
+                    className="btn-wave-invert inline-flex h-12 items-center justify-center gap-3 bg-ink px-7 text-sm font-semibold tracking-wide text-paper transition-colors hover:bg-ink-soft disabled:opacity-60"
                   >
                     <span className="wave-span">
                       {formState === "sending" ? t("forumSending", lang) : t("forumSubmit", lang)}
@@ -429,7 +431,7 @@ export default function ForumClient() {
                   onClick={() => setTopicFilter(slugify(tp))}
                   className={`rounded-full border px-3.5 py-2 text-[11px] font-semibold tracking-[0.08em] transition-colors ${
                     topicFilter === slugify(tp)
-                      ? "border-accent bg-accent text-white"
+                      ? "border-accent bg-accent-solid text-on-accent"
                       : "border-line bg-paper text-ink hover:border-line-strong"
                   }`}
                 >

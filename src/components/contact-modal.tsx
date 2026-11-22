@@ -115,7 +115,7 @@ export default function ContactModal({
         <button
           type="button"
           onClick={open}
-          className="reveal btn-wave-invert group inline-flex h-12 items-center justify-center gap-3 bg-ink px-7 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-ink-soft"
+          className="reveal btn-wave-invert group inline-flex h-12 items-center justify-center gap-3 bg-ink px-7 text-sm font-semibold tracking-wide text-paper transition-colors hover:bg-ink-soft"
         >
           <span className="wave-span inline-flex items-center gap-3">
             {buttonLabel}
@@ -142,7 +142,7 @@ export default function ContactModal({
         <form onSubmit={onSubmit} className="flex flex-col">
           <div className="chat-panel-header flex items-start justify-between gap-4 border-b border-line px-6 py-5">
             <div>
-              <h2 id="contact-modal-title" className="flex items-center gap-2.5 text-lg font-bold tracking-[-0.01em]"><span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-[10px] font-extrabold text-white">ОП</span><span>
+              <h2 id="contact-modal-title" className="flex items-center gap-2.5 text-lg font-bold tracking-[-0.01em]"><span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-[10px] font-extrabold text-paper">ОП</span><span>
                 {state === "sent" ? t("modalTitleSent", lang) : t("modalTitle", lang)}</span>
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-muted">
@@ -155,15 +155,15 @@ export default function ContactModal({
               type="button"
               onClick={close}
               aria-label={t("modalClose", lang)}
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/[0.04] text-lg leading-none text-muted transition-colors hover:bg-black/10 hover:text-ink"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink/[0.06] text-lg leading-none text-muted transition-colors hover:bg-ink/10 hover:text-ink"
             >
               ×
             </button>
           </div>
 
           {state === "sent" ? (
-            <div className="bg-[#fcfcfd] px-6 py-8">
-              <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-lg text-emerald-600">
+            <div className="bg-surface-2 px-6 py-8">
+              <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-ok-bg text-lg text-ok-ink">
                 ✓
               </span>
               <p className="mt-4 text-sm leading-relaxed text-ink-soft">
@@ -173,20 +173,20 @@ export default function ContactModal({
                 <button
                   type="button"
                   onClick={close}
-                  className="flex h-11 items-center rounded-xl border border-line-strong bg-white px-5 text-sm font-semibold shadow-sm transition-all hover:border-ink hover:text-ink"
+                  className="flex h-11 items-center rounded-xl border border-line-strong bg-surface px-5 text-sm font-semibold shadow-sm transition-all hover:border-ink hover:text-ink"
                 >
                   {t("modalClose", lang)}
                 </button>
                 <a
                   href={`mailto:${site.email}`}
-                  className="rounded-xl border border-line-strong bg-white px-4 py-2 text-xs font-semibold text-ink shadow-sm transition-colors hover:border-ink hover:text-ink"
+                  className="rounded-xl border border-line-strong bg-surface px-4 py-2 text-xs font-semibold text-ink shadow-sm transition-colors hover:border-ink hover:text-ink"
                 >
                   {t("modalAgain", lang)}
                 </a>
               </div>
             </div>
           ) : (
-            <div className="flex flex-col gap-5 bg-[#fcfcfd] px-6 py-6">
+            <div className="flex flex-col gap-5 bg-surface-2 px-6 py-6">
               <label className="block">
                 <span className="label">{t("modalName", lang)}</span>
                 <input
@@ -253,7 +253,7 @@ export default function ContactModal({
                 <button
                   type="button"
                   onClick={close}
-                  className="rounded-xl border border-line-strong bg-white px-4 py-2 text-xs font-semibold text-ink shadow-sm transition-colors hover:border-ink hover:text-ink"
+                  className="rounded-xl border border-line-strong bg-surface px-4 py-2 text-xs font-semibold text-ink shadow-sm transition-colors hover:border-ink hover:text-ink"
                 >
                   {t("modalCancel", lang)}
                 </button>

@@ -73,29 +73,177 @@
   --reveal-distance: 18px;
   --reveal-delay: 0ms;
   --radius-card: 12px;
+
+  /* ── Семантичні поверхні (додано 2026-11-22 разом із перемикачем тем) ──
+     Доти ці кольори були зашиті у правилах нижче (bg-white, #fcfcfd,
+     rgba(252,252,249,…)). На світлій темі вони працювали, але в темній
+     дали б білі плями поверх темного паперу. Тепер кожна поверхня має
+     ім'я, і тема лише перевизначає значення. */
+  --surface: #ffffff; /* картки, поля вводу, кнопки «світлі» */
+  --surface-2: #fcfcfd; /* тіло модалки — на пів тону глибше за біле */
+  --on-accent: #ffffff; /* текст на заливці акценту */
+  --ok-bg: #ecfdf5; /* позначка «надіслано» */
+  --ok-ink: #047857;
+
+  /* Панелі (модалка, чат): напівпрозоре тло + скло. */
+  --panel-bg: rgba(252, 252, 249, 0.98);
+  --panel-header: linear-gradient(180deg, #fcfcf9 0%, #f2ede6 100%);
+  --panel-border: rgba(10, 10, 11, 0.06);
+  --panel-ring: rgba(255, 255, 255, 0.9);
+  --panel-shadow:
+    0 24px 64px -20px rgba(10, 10, 11, 0.18),
+    0 10px 28px -14px rgba(10, 10, 11, 0.12),
+    0 0 0 1px var(--panel-ring) inset;
+
+  --field-focus-bg: #ffffff;
+  --bubble-shadow: 0 1px 3px rgba(15, 16, 19, 0.08);
+  --fab-shadow:
+    0 8px 32px -8px rgba(10, 10, 11, 0.22),
+    0 4px 12px -4px rgba(10, 10, 11, 0.14);
+  --fab-shadow-hover:
+    0 14px 40px -10px rgba(10, 10, 11, 0.28),
+    0 6px 16px -6px rgba(10, 10, 11, 0.18);
 }
 
-/* Темна тема збережена, але НЕ вмикається автоматично: власник прямо
-   попросив біле тло, і показувати йому інше залежно від налаштувань
-   системи означало б не виконати прохання. Щоб повернути автоперемикання,
-   розкоментувати блок нижче. */
-/*
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #101114;
-    --paper-2: #17191d;
-    --ink: #f5f3ef;
-    --ink-soft: #e8e4dc;
-    --muted: #9aa1ab;
-    --line: rgba(245, 243, 239, 0.14);
-    --line-strong: rgba(245, 243, 239, 0.3);
-    --accent: #ff9a1f;
-    --accent-ink: #ffab45;
-    --accent-soft: rgba(255, 154, 31, 0.14);
-    --focus-ring: rgba(255, 154, 31, 0.4);
+/* ── Темна тема — за ЯВНИМ вибором, не за системою ────────────────
+   Власник у вересні просив біле тло і не хотів, щоб оформлення
+   залежало від налаштувань ОС. Тому жодного `prefers-color-scheme`
+   тут немає: тему вмикає лише перемикач у шапці, вибір лежить у
+   localStorage (`oparashchuk:theme`) і застосовується інлайн-скриптом
+   у layout.tsx ДО першого малювання (інакше був би білий спалах).
+
+   Значення підібрані під ту саму логіку, що й світла: папір стає
+   графітовим, чорнило — тепло-білим, акцент лишається теракото-
+   оранжевим, але світлішає (на темному дрібний текст вимагає вищої
+   світлості, щоб пройти AA). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #101114;
+  --paper-2: #191b20;
+  --ink: #f5f3ef;
+  --ink-soft: #e4e0d8;
+  --muted: #a2a8b3;
+  --line: rgba(245, 243, 239, 0.14);
+  --line-strong: rgba(245, 243, 239, 0.28);
+
+  /* Акцент: --accent для смуг і великого тексту (поріг 3.0),
+     --accent-ink для дрібного (поріг 4.5) — та сама логіка, що на світлі. */
+  --accent: #f08a3c;
+  --accent-ink: #ffa969;
+  --accent-solid: #b8531f; /* заливка під білим текстом: 4.6 на #fff */
+  --accent-soft: rgba(240, 138, 60, 0.14);
+  --focus-ring: rgba(240, 138, 60, 0.42);
+
+  --gold: #d8bf9b;
+  --gold-soft: rgba(216, 191, 155, 0.16);
+
+  --surface: #1b1d22;
+  --surface-2: #16181c;
+  /* Білий, а не темний текст: на #b8531f він дає 4.89 (AA), тоді як
+     темний #17120e — лише 3.80 (провал). Заливка мусить бути досить
+     темною, щоб тримати біле чорнило. */
+  --on-accent: #ffffff;
+  --ok-bg: rgba(16, 185, 129, 0.16);
+  --ok-ink: #4ade9f;
+
+  --panel-bg: rgba(22, 24, 28, 0.98);
+  --panel-header: linear-gradient(180deg, #1b1d22 0%, #14161a 100%);
+  --panel-border: rgba(245, 243, 239, 0.1);
+  --panel-ring: rgba(245, 243, 239, 0.06);
+  --panel-shadow:
+    0 24px 64px -20px rgba(0, 0, 0, 0.7),
+    0 10px 28px -14px rgba(0, 0, 0, 0.5),
+    0 0 0 1px var(--panel-ring) inset;
+
+  --field-focus-bg: #21242a;
+  --bubble-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --fab-shadow:
+    0 8px 32px -8px rgba(0, 0, 0, 0.6),
+    0 4px 12px -4px rgba(0, 0, 0, 0.4);
+  --fab-shadow-hover:
+    0 14px 40px -10px rgba(0, 0, 0, 0.7),
+    0 6px 16px -6px rgba(0, 0, 0, 0.5);
+
+  --shadow-card: 0 18px 40px -24px rgba(0, 0, 0, 0.75);
+  --shadow-gold: 0 14px 32px -16px rgba(216, 191, 155, 0.28);
+
+  /* Хвиля на тексті. `--wave` НЕ перевизначаємо: її смуга — var(--ink),
+     а --ink сам став світлим, тож на темному папері вона й має бути
+     світлою. А `--wave-invert` (для кнопок) у світлій темі мала смугу
+     #ffffff на чорній кнопці; у темній кнопка bg-ink стала світлою,
+     тому смуга мусить стати темною — інакше вона зникла б. */
+  --wave-invert: linear-gradient(
+    135deg,
+    currentColor 0%,
+    currentColor 40%,
+    var(--paper) 46%,
+    var(--gold-wave) 52%,
+    var(--paper) 58%,
+    currentColor 64%,
+    currentColor 100%
+  );
+}
+
+/* ── Перемикач теми: вигляд керується АТРИБУТОМ, не React-станом ───
+   ПАСТКА (спіймана живою перевіркою): якщо іконку й aria-label малювати
+   з `theme` у стані, сервер віддає «світлий» варіант, а клієнт після
+   хідратації — «темний». React бачить розбіжність, мовчки лишає
+   СЕРВЕРНИЙ текст, і кнопка назавжди каже «Увімкнути темну тему»,
+   навіть коли тема вже темна. Тому тут нуль залежності від стану:
+   обидві іконки в DOM, показ — через `[data-theme]` на <html>. */
+.theme-icon {
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.theme-icon-sun {
+  opacity: 0;
+  transform: scale(0.6) rotate(-45deg);
+}
+
+.theme-icon-moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+:root[data-theme="dark"] .theme-icon-sun {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+:root[data-theme="dark"] .theme-icon-moon {
+  opacity: 0;
+  transform: scale(0.6) rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon {
+    transition: none;
   }
 }
-*/
+
+/* Картки в темній темі піднімаються на пів тону над папером: на світлі
+   їх тримає межа, а на графіті межа сама по собі читається слабко. */
+:root[data-theme="dark"] .card-grid > li,
+:root[data-theme="dark"] .review-flow > li {
+  background: var(--surface);
+}
+
+/* Перемикання не мусить «рватись»: короткий перехід на тлі й тексті.
+   Поважаємо reduced-motion — там перехід вимкнено. */
+html[data-theme] body {
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] body {
+    transition: none;
+  }
+}
 
 @theme inline {
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -113,6 +261,14 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-solid: var(--accent-solid);
   --color-accent-soft: var(--accent-soft);
+
+  /* Семантичні поверхні — щоб у розмітці не було bg-white: у темній
+     темі такий клас дав би білу пляму на графітовому папері. */
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-on-accent: var(--on-accent);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-ink: var(--ok-ink);
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -1078,14 +1234,11 @@ a:hover .nudge {
 .contact-dialog {
   border-radius: 20px;
   overflow: hidden;
-  background: rgba(252, 252, 249, 0.98);
+  background: var(--panel-bg);
   backdrop-filter: blur(16px) saturate(1.08);
   -webkit-backdrop-filter: blur(16px) saturate(1.08);
-  border: 1px solid rgba(10, 10, 11, 0.06);
-  box-shadow:
-    0 24px 64px -20px rgba(10, 10, 11, 0.18),
-    0 10px 28px -14px rgba(10, 10, 11, 0.12),
-    0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow);
 }
 
 .contact-dialog[open] {
@@ -1120,17 +1273,13 @@ a:hover .nudge {
    Скло + м'які радіуси + багатошарова тінь. Зберігаємо палітру
    ink/accent, але додаємо відчуття «живого» месенджера. */
 .chat-fab {
-  box-shadow:
-    0 8px 32px -8px rgba(10, 10, 11, 0.22),
-    0 4px 12px -4px rgba(10, 10, 11, 0.14);
+  box-shadow: var(--fab-shadow);
   transition:
     box-shadow 0.2s ease;
 }
 
 .chat-fab:hover {
-  box-shadow:
-    0 14px 40px -10px rgba(10, 10, 11, 0.28),
-    0 6px 16px -6px rgba(10, 10, 11, 0.18);
+  box-shadow: var(--fab-shadow-hover);
 }
 
 .chat-fab:active {
@@ -1188,14 +1337,11 @@ a:hover .nudge {
   transform-origin: bottom right;
   border-radius: 20px;
   overflow: hidden;
-  background: rgba(252, 252, 249, 0.98);
+  background: var(--panel-bg);
   backdrop-filter: blur(16px) saturate(1.08);
   -webkit-backdrop-filter: blur(16px) saturate(1.08);
-  border: 1px solid rgba(10, 10, 11, 0.06);
-  box-shadow:
-    0 24px 64px -20px rgba(10, 10, 11, 0.18),
-    0 10px 28px -14px rgba(10, 10, 11, 0.12),
-    0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow);
 }
 
 @keyframes chat-in {
@@ -1210,14 +1356,14 @@ a:hover .nudge {
 }
 
 .chat-panel-header {
-  background: linear-gradient(180deg, #fcfcf9 0%, #f2ede6 100%);
+  background: var(--panel-header);
   backdrop-filter: blur(8px);
 }
 
 .chat-scroll {
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
-  background: #fcfcf9;
+  background: var(--paper);
 }
 
 .chat-scroll::-webkit-scrollbar {
@@ -1247,7 +1393,7 @@ a:hover .nudge {
   line-height: 1.55;
   white-space: pre-line;
   overflow-wrap: anywhere;
-  box-shadow: 0 1px 3px rgba(15, 16, 19, 0.08);
+  box-shadow: var(--bubble-shadow);
 }
 
 .chat-bubble-visitor {
@@ -1257,10 +1403,10 @@ a:hover .nudge {
 }
 
 .chat-bubble-owner {
-  background: #fff;
+  background: var(--surface);
   color: var(--ink-soft, #1c1e22);
   border-radius: 18px 18px 18px 4px;
-  border: 1px solid rgba(10, 10, 11, 0.06);
+  border: 1px solid var(--panel-border);
   border-left: 3px solid var(--accent, #8c3a18);
   box-shadow:
     0 1px 3px rgba(10, 10, 11, 0.04),
@@ -1284,13 +1430,13 @@ a:hover .nudge {
 }
 
 .chat-field:focus {
-  background: #fff;
+  background: var(--field-focus-bg);
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .chat-empty {
-  background: linear-gradient(135deg, #fff 0%, var(--paper-2) 100%);
+  background: linear-gradient(135deg, var(--surface) 0%, var(--paper-2) 100%);
   border: 1px dashed var(--line);
   border-radius: 14px;
 }

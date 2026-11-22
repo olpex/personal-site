@@ -454,7 +454,7 @@ export default function ChatWidget({ enabled = true }: { enabled?: boolean }) {
         >
           <div className="chat-panel-header flex items-start justify-between gap-3 border-b border-line px-4 py-3">
             <div>
-              <p className="flex items-center gap-2 text-sm font-bold tracking-[-0.01em]"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-[10px] font-extrabold text-white">ОП</span>{t("chatTitle", lang)}</p>
+              <p className="flex items-center gap-2 text-sm font-bold tracking-[-0.01em]"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-[10px] font-extrabold text-paper">ОП</span>{t("chatTitle", lang)}</p>
               <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
                 {hasCode
                   ? t("chatHintCode", lang)
@@ -497,7 +497,7 @@ export default function ChatWidget({ enabled = true }: { enabled?: boolean }) {
             )}
           </div>
 
-          <form onSubmit={onSubmit} className="border-t border-line bg-white/80 px-4 py-3 backdrop-blur-sm">
+          <form onSubmit={onSubmit} className="border-t border-line bg-surface/80 px-4 py-3 backdrop-blur-sm">
               {!hasCode ? (
                 <label className="block">
                   <span className="label text-[11px]">{t("chatName", lang)}</span>
@@ -565,7 +565,7 @@ export default function ChatWidget({ enabled = true }: { enabled?: boolean }) {
               />
 
               {file ? (
-                <div className="mt-3 flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-2">
+                <div className="mt-3 flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2">
                   <span aria-hidden className="text-base leading-none">
                     📎
                   </span>
@@ -597,7 +597,7 @@ export default function ChatWidget({ enabled = true }: { enabled?: boolean }) {
                   disabled={state === "sending"}
                   title={t("chatFileTitle", lang)}
                   aria-label={t("chatFile", lang)}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line-strong bg-white text-muted shadow-sm transition-colors hover:border-ink hover:text-ink disabled:opacity-60"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line-strong bg-surface text-muted shadow-sm transition-colors hover:border-ink hover:text-ink disabled:opacity-60"
                 >
                   <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
                     <path
@@ -622,7 +622,7 @@ export default function ChatWidget({ enabled = true }: { enabled?: boolean }) {
                     type="button"
                     onClick={closeTalk}
                     title={t("chatCloseTitle", lang)}
-                    className="flex h-10 items-center justify-center rounded-xl border border-line-strong bg-white px-3.5 text-xs font-semibold text-ink transition-colors hover:border-ink hover:text-ink"
+                    className="flex h-10 items-center justify-center rounded-xl border border-line-strong bg-surface px-3.5 text-xs font-semibold text-ink transition-colors hover:border-ink hover:text-ink"
                   >
                     {t("chatClose", lang)}
                   </button>

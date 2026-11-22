@@ -265,6 +265,12 @@ export const ui = {
     uk: "Фільтр за темою",
     en: "Filter by topic",
   },
+  themeToDark: { uk: "Увімкнути темну тему", en: "Switch to dark theme" },
+  themeToLight: { uk: "Увімкнути світлу тему", en: "Switch to light theme" },
+  /* До монтування точний напрямок ще невідомий (SSR віддає світлу), тож
+     підпис нейтральний — інакше гідратація розійшлася б із сервером. */
+  themeToggle: { uk: "Перемкнути тему", en: "Toggle theme" },
+  themeGroup: { uk: "Тема оформлення", en: "Colour theme" },
 } as const;
 
 export type UiKey = keyof typeof ui;

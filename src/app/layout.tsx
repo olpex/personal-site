@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import ChatWidget from "@/components/chat-widget";
 import GoogleAnalytics from "@/components/google-analytics";
 import LangProviderClient from "@/components/lang-provider-client";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -192,6 +193,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${spectral.variable} ${cormorant.variable} ${jetbrains.variable} ${caveat.variable} antialiased`}
     >
       <body className="grain bg-paper text-ink">
+        {/* Тема — ДО першого малювання. Скрипт стоїть першим у <body> і
+            виконується синхронно, тому браузер ще не встиг намалювати
+            світлу сторінку: у темній темі немає білого спалаху.
+            Чому не в <head>: React 19 піднімає <script> у head сам, але
+            тут важлива саме позиція «якнайраніше в документі» — body
+            дає це без боротьби з пріоритетами Next.
+            Помилку ковтаємо: у приватному режимі localStorage кидає
+            виняток, і сторінка мусить лишитись робочою. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem(${JSON.stringify(
+              THEME_STORAGE_KEY,
+            )});if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})()`,
+          }}
+        />
         {/* Мова: uk — основна (SSR і перший рендер завжди українською);
             збережений вибір EN застосовується клієнтом після хідратації. */}
         <LangProviderClient>

@@ -202,7 +202,7 @@ function Hero() {
             <div className="reveal mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center [--reveal-delay:700ms]">
               <a
                 href="#work"
-                className="group btn-wave-invert inline-flex min-h-12 items-center justify-center gap-3 bg-ink px-7 py-3 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-ink-soft sm:justify-start"
+                className="group btn-wave-invert inline-flex min-h-12 items-center justify-center gap-3 bg-ink px-7 py-3 text-sm font-semibold tracking-wide text-paper transition-colors hover:bg-ink-soft sm:justify-start"
               >
                 <span className="wave-span inline-flex items-center gap-3">
                   {t("heroCtaProjects", lang)}

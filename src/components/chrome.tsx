@@ -6,6 +6,7 @@ import { site } from "@/content/site";
 import { useSite } from "@/lib/use-site";
 import ContactModal from "@/components/contact-modal";
 import LanguageToggle from "@/components/language-toggle";
+import ThemeToggle from "@/components/theme-toggle";
 import { useLang } from "@/components/lang-context";
 import { t } from "@/lib/ui-strings";
 
@@ -123,6 +124,7 @@ export function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center">
+          <ThemeToggle compact />
           <LanguageToggle compact />
           <div className="hidden shrink-0 sm:block">
             <ContactModal trigger="link" />
