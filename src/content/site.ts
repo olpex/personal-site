@@ -781,8 +781,9 @@ export const site = {
     {
       group: "Штучний інтелект",
       title: "Академія ШІ для освітян",
-      issuer: "Google",
+      issuer: "Google / Академія цифрового розвитку",
       year: "2025",
+      note: "Підвищення кваліфікації, 30 год / 1 ECTS",
       href: "https://drive.google.com/file/d/1BdMHr7sBOXv-1d80l1R3ftpfSleB7fnA/view?usp=sharing",
       hrefLabel: "Переглянути сертифікат (Google Drive)",
     },
@@ -791,6 +792,7 @@ export const site = {
       title: "AI-tools for Education",
       issuer: "EPAM · IT Ukraine",
       year: "2025",
+      note: "60 год",
       href: "https://drive.google.com/file/d/1K9T59KvmBRW7P7qvltiJpy23r1RcPpjS/view",
       hrefLabel: "Переглянути сертифікат (Google Drive)",
     },
@@ -808,6 +810,7 @@ export const site = {
       title: "Фактчек: довіряй-перевіряй",
       issuer: "EdEra / VoxUkraine",
       year: "2025",
+      note: "15 год",
       href: "https://drive.google.com/file/d/17lB5nr7WC6lMyeA1xI8yPDSGq71Xu3g2/view?usp=sharing",
       hrefLabel: "Переглянути сертифікат (Google Drive)",
     },
@@ -826,6 +829,7 @@ export const site = {
       title: "Кібербезпека для освітян — просунутий рівень для тренерів",
       issuer: "Skills4Recovery · Mondo / GIZ",
       year: "2024",
+      note: "25 год / 0.8 ЄКТС",
       href: "https://drive.google.com/file/d/1tP4JBueFMCGxIx-PNMNHuqqut0DJrtEN/view?usp=sharing",
       hrefLabel: "Переглянути сертифікат (Google Drive)"
     },
@@ -834,7 +838,7 @@ export const site = {
       title: "Кібербезпека для освітян",
       issuer: "Skills4Recovery · Mondo / GIZ",
       year: "2024",
-      note: "1 міс.",
+      note: "30 год / 1 ЄКТС",
       href: "https://drive.google.com/file/d/1oBkxLgQ9zXTgNzY-cLCTzppAA1nOLAnR/view?usp=sharing",
       hrefLabel: "Переглянути сертифікат (Google Drive)"
     },
@@ -876,6 +880,7 @@ export const site = {
       title: "Адміністрування Moodle 4.0",
       issuer: "Skills4Recovery · Mondo / GIZ",
       year: "2023",
+      note: "6 год",
       href: "https://drive.google.com/file/d/1cJyNkRdpKmX8h0MRXH22ju218FXKkoWE/view",
       hrefLabel: "Переглянути сертифікат (Google Drive)"
     },
@@ -884,6 +889,7 @@ export const site = {
       title: "Опанування функціоналу Moodle 4.0",
       issuer: "Skills4Recovery · Mondo / GIZ",
       year: "2023",
+      note: "15 год",
       href: "https://drive.google.com/file/d/17snYtIZbm53ePnxBCcOtiI6_g1Y_WXVY/view",
       hrefLabel: "Переглянути сертифікат (Google Drive)"
     },
