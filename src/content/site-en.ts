@@ -214,6 +214,7 @@ export const certGroupLabels = {
 };
 
 export const certNoteLabels = {
+  "01.12.2026 · підсумковий тест — 100 %": "December 1, 2026 · Final exam — 100%",
   "Підвищення кваліфікації, 15 год / 0.5 ЄКТС": "Professional Development, 15 hours / 0.5 ECTS",
   "Підвищення кваліфікації, 21 год / 0.7 ЄКТС": "Professional Development, 21 hours / 0.7 ECTS",
   "Підвищення кваліфікації, 30 год / 1 ЄКТС": "Professional Development, 30 hours / 1 ECTS",
@@ -227,6 +228,7 @@ export const certNoteLabels = {
 };
 
 export const certHrefLabels = {
+  "Переглянути сертифікат (Google Drive, JPG)": "View the certificate (Google Drive, JPG)",
   "Переглянути сертифікат (Google Drive)": "View the certificate (Google Drive)",
   "Перевірити сертифікат на Coursera": "Verify the certificate on Coursera",
   "Перевірити спеціалізацію на Coursera": "Verify the specialization on Coursera",

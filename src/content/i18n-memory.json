@@ -326,13 +326,15 @@
       "15 год": "3:00 p.m.",
       "25 год / 0.8 ЄКТС": "25 hours / 0.8 ECTS",
       "30 год / 1 ЄКТС": "30 hours / 1 ECTS",
-      "6 год": "6 hours"
+      "6 год": "6 hours",
+      "01.12.2026 · підсумковий тест — 100 %": "December 1, 2026 · Final exam — 100%"
     },
     "certHrefLabels": {
       "Перевірити сертифікат на Coursera": "Verify the certificate on Coursera",
       "Переглянути сертифікат (Google Drive)": "View the certificate (Google Drive)",
       "Перевірити спеціалізацію на Coursera": "Verify the specialization on Coursera",
-      "Техноматика — інтерактивні курси e-learning": "Technomatika — interactive e-learning courses"
+      "Техноматика — інтерактивні курси e-learning": "Technomatika — interactive e-learning courses",
+      "Переглянути сертифікат (Google Drive, JPG)": "View the certificate (Google Drive, JPG)"
     },
     "forumTopicLabels": {
       "Штучний інтелект": "Artificial intelligence",
