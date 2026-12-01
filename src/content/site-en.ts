@@ -66,7 +66,7 @@ export const siteEn = {
     },
     {
       k: "Certificates",
-      v: "23 certificates, including international ones",
+      v: "24 certificates, including international ones",
     },
     {
       k: "Reviews",
