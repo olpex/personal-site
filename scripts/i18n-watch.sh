@@ -41,14 +41,35 @@ if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/$BRANCH)" ]; then
 fi
 
 # 1. Синхронізація перекладів (DeepL)
-OUT=$(npx --no-install tsx scripts/i18n-sync.ts 2>&1)
+# ПІТФОЛ (11-14, повторився 12-01 14:53): `npx --no-install tsx` під npm@12
+# періодично падає з «npx canceled due to missing packages», коли tsx не
+# знаходиться в node_modules проєкту — а він живе лише в
+# ~/.hermes/hermes-agent/node_modules/.bin. Тому шукаємо бінарник ЯВНО:
+# PATH → hermes-agent .bin → і лише потім npx.
+TSX_BIN="$(command -v tsx 2>/dev/null || true)"
+if [ -z "$TSX_BIN" ] || [ ! -x "$TSX_BIN" ]; then
+  TSX_BIN=""
+  for cand in "$HOME/.hermes/hermes-agent/node_modules/.bin/tsx"; do
+    if [ -x "$cand" ]; then TSX_BIN="$cand"; break; fi
+  done
+fi
+if [ -z "$TSX_BIN" ]; then
+  OUT=$(npx --yes tsx scripts/i18n-sync.ts 2>&1)
+  TSX_USED="npx --yes tsx (фолбек)"
+else
+  OUT=$("$TSX_BIN" scripts/i18n-sync.ts 2>&1)
+  TSX_USED="$TSX_BIN"
+fi
 CODE=$?
-log "sync: $(echo "$OUT" | tail -1) (exit $CODE)"
+log "sync: $(echo "$OUT" | tail -1) (exit $CODE; tsx: $TSX_USED)"
 
 # 2. Зміни генерованих файлів → коміт + пуш одним прогоном
 if ! git diff --quiet -- "${GEN_FILES[@]}" || [ "$need_push" = "1" ]; then
   git add "${GEN_FILES[@]}"
-  if git commit -q -m "i18n: авто-переклад uk→en (DeepL) — синхронізація"; then
+  # Коміт ЛИШЕ згенерованих файлів (paths у кінці) — інакше `git commit`
+  # захопив би чужі вже застейджені правки джерел (site.ts/page.tsx) і
+  # опублікував би їх на прод разом із перекладом (див. коментар у п.0).
+  if git commit -q -m "i18n: авто-переклад uk→en (DeepL) — синхронізація" -- "${GEN_FILES[@]}"; then
     log "commit ok"
   else
     log "commit: нема чого комітувати"
