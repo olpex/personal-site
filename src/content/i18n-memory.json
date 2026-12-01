@@ -318,7 +318,8 @@
     "certNoteLabels": {
       "6 міс., сертифікат": "6 months, certificate",
       "1 міс.": "1 month",
-      "Підвищення кваліфікації, 30 год / 1 ЄКТС": "Professional Development, 30 hours / 1 ECTS"
+      "Підвищення кваліфікації, 30 год / 1 ЄКТС": "Professional Development, 30 hours / 1 ECTS",
+      "Підвищення кваліфікації, 21 год / 0.7 ЄКТС": "Professional Development, 21 hours / 0.7 ECTS"
     },
     "certHrefLabels": {
       "Перевірити сертифікат на Coursera": "Verify the certificate on Coursera",
