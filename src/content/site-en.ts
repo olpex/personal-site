@@ -66,7 +66,7 @@ export const siteEn = {
     },
     {
       k: "Certificates",
-      v: "20 certificates, including international ones",
+      v: "21 certificates, including international ones",
     },
     {
       k: "Reviews",
@@ -214,13 +214,14 @@ export const certGroupLabels = {
 };
 
 export const certNoteLabels = {
+  "Підвищення кваліфікації, 30 год / 1 ЄКТС": "Professional Development, 30 hours / 1 ECTS",
   "6 міс., сертифікат": "6 months, certificate",
   "1 міс.": "1 month",
 };
 
 export const certHrefLabels = {
-  "Перевірити сертифікат на Coursera": "Verify the certificate on Coursera",
   "Переглянути сертифікат (Google Drive)": "View the certificate (Google Drive)",
+  "Перевірити сертифікат на Coursera": "Verify the certificate on Coursera",
   "Перевірити спеціалізацію на Coursera": "Verify the specialization on Coursera",
   "Техноматика — інтерактивні курси e-learning": "Technomatika — interactive e-learning courses",
 };
