@@ -217,8 +217,13 @@ export const certNoteLabels = {
   "Підвищення кваліфікації, 15 год / 0.5 ЄКТС": "Professional Development, 15 hours / 0.5 ECTS",
   "Підвищення кваліфікації, 21 год / 0.7 ЄКТС": "Professional Development, 21 hours / 0.7 ECTS",
   "Підвищення кваліфікації, 30 год / 1 ЄКТС": "Professional Development, 30 hours / 1 ECTS",
+  "Підвищення кваліфікації, 30 год / 1 ECTS": "Professional Development, 30 hours / 1 ECTS",
+  "60 год": "60 years",
+  "15 год": "3:00 p.m.",
   "6 міс., сертифікат": "6 months, certificate",
-  "1 міс.": "1 month",
+  "25 год / 0.8 ЄКТС": "25 hours / 0.8 ECTS",
+  "30 год / 1 ЄКТС": "30 hours / 1 ECTS",
+  "6 год": "6 hours",
 };
 
 export const certHrefLabels = {
