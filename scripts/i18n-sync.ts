@@ -72,7 +72,17 @@ const OBJECT_ARRAY_FIELDS: readonly {
   { path: "reviewStats", fields: ["k", "v"] },
   { path: "projects", fields: ["title", "kind", "outcome"], arrayFields: ["stack"] },
   { path: "socials", fields: ["label"] },
+  /* Сертифікати: описові частини картки. `group` лишається uk (фільтри,
+     слаги анкорів, підписи — з мапи certGroupLabels), `note`/`hrefLabel`
+     локалізуються хелперами (структуровані формати — без DeepL). */
+  { path: "certificates", fields: ["title", "issuer"] },
 ];
+
+/** Кирилиця: якщо її немає, текст уже англійський. */
+const CYRILLIC = /[А-Яа-яІіЇїЄєҐґ]/;
+
+/** Поля, де англомовний оригінал не перекладаємо (офіційні назви курсів/закладів). */
+const KEEP_ORIGINAL_IF_NO_CYRILLIC = /^certificates\[\d+\]\.(title|issuer)$/;
 
 /** Мапи підписів: ключі беруться з uk-даних. */
 const MAP_SOURCES: readonly { name: string; from: string; field: string }[] = [
@@ -147,7 +157,7 @@ async function deeplTranslate(texts: string[], key: string): Promise<string[]> {
     if (data.translations.length !== batch.length) {
       throw new Error(`DeepL повернув ${data.translations.length} перекладів на ${batch.length}`);
     }
-    out.push(...data.translations.map((t) => t.text));
+    out.push(...data.translations.map((t) => t.text.replace(/\s*—\s*/g, " — ")));
   }
   return out;
 }
@@ -190,6 +200,16 @@ const misses = new Map<string, string[]>();
 /** Результати перекладу: uk-текст → en-текст. */
 const translated = new Map<string, string>();
 
+/** Зворотний індекс «uk-текст → переклад» із кешу: рятує від зсуву індексів
+ *  у масивах (додали сертифікат першим — усі ключі `certificates[i].title`
+ *  поїхали, але самі тексти ті самі й перекладати їх удруге не треба). */
+const byUk = new Map<string, string>();
+for (const entry of Object.values(memory.texts)) {
+  if (entry && typeof entry.uk === "string" && typeof entry.en === "string") {
+    byUk.set(entry.uk, entry.en);
+  }
+}
+
 function seedMapFor(mapName: string): Record<string, string> | undefined {
   switch (mapName) {
     case "reviewGroupLabels":
@@ -217,6 +237,13 @@ function lookupText(key: string, ukText: string, seedText?: string): string {
   if (cached && cached.uk === ukText) return cached.en;
   const done = translated.get(ukText);
   if (done !== undefined) return done;
+  /* Той самий uk-текст уже перекладено під іншим ключем — беремо звідти
+     й закріплюємо за новим ключем (масиви зсуваються при вставці вгору). */
+  const known = byUk.get(ukText);
+  if (known !== undefined) {
+    memory.texts[key] = { uk: ukText, en: known };
+    return known;
+  }
   if (SEED && seedText) {
     memory.texts[key] = { uk: ukText, en: seedText };
     return seedText;
@@ -273,13 +300,14 @@ function build(resolveText: (key: string, ukText: string, seed?: string) => stri
       const clone: Dict = { ...item };
       for (const field of spec.fields) {
         const value = item[field];
-        if (typeof value === "string") {
-          clone[field] = resolveText(
-            `${spec.path}[${i}].${field}`,
-            value,
-            prevArr[i]?.[field] as string | undefined,
-          );
+        if (typeof value !== "string") continue;
+        const path = `${spec.path}[${i}].${field}`;
+        /* Офіційні англомовні назви не перекладаємо — лишаємо дослівно. */
+        if (KEEP_ORIGINAL_IF_NO_CYRILLIC.test(path) && !CYRILLIC.test(value)) {
+          clone[field] = value;
+          continue;
         }
+        clone[field] = resolveText(path, value, prevArr[i]?.[field] as string | undefined);
       }
       for (const field of spec.arrayFields ?? []) {
         const value = item[field];
