@@ -23,7 +23,7 @@
     },
     "about[1]": {
       "uk": "Мій фокус — те, що актуально зараз: кібербезпека й OSINT, застосування ШІ в роботі та навчанні, вебдизайн. Будую курси як короткі модулі з практикою на реальних кейсах слухачів і щоденним зворотним зв'язком, пояснюю складне простою мовою — без води й жаргону. Під це системно навчаюсь сам: Google Cybersecurity, Cisco, Palo Alto Cybersecurity Foundation, Prometheus OSINT, EPAM AI-tools for Education, Google Академія ШІ, Moodle 4.0 — адміністрування й функціонал.",
-      "en": "My focus is on what’s relevant right now: cybersecurity and OSINT, the application of AI in work and learning, and web design. I structure my courses as short modules that include hands-on practice using students’ real-world case studies and daily feedback; I explain complex concepts in simple terms—without fluff or jargon. To support this, I’m systematically educating myself: Google Cybersecurity, Cisco, Palo Alto Cybersecurity Foundation, Prometheus OSINT, EPAM AI-tools for Education, Google AI Academy, and Moodle 4.0—administration and functionality."
+      "en": "My focus is on what’s relevant right now: cybersecurity and OSINT, the application of AI in work and learning, and web design. I structure my courses as short modules that include hands-on practice using students’ real-world case studies and daily feedback; I explain complex concepts in simple terms — without fluff or jargon. To support this, I’m systematically educating myself: Google Cybersecurity, Cisco, Palo Alto Cybersecurity Foundation, Prometheus OSINT, EPAM AI-tools for Education, Google AI Academy, and Moodle 4.0 — administration and functionality."
     },
     "keywords[0]": {
       "uk": "Обробка інформації",
@@ -299,7 +299,87 @@
     },
     "about[2]": {
       "uk": "Мій фокус — те, що актуально зараз: кібербезпека й OSINT, застосування ШІ в роботі та навчанні, вебдизайн. Будую курси як короткі модулі з практикою на реальних кейсах слухачів і щоденним зворотним зв'язком, пояснюю складне простою мовою — без води й жаргону. Під це системно навчаюсь сам: Google Cybersecurity, Cisco, Palo Alto Cybersecurity Foundation, Prometheus OSINT, EPAM AI-tools for Education, Google Академія ШІ, Moodle 4.0 — адміністрування й функціонал.",
-      "en": "My focus is on what’s relevant right now: cybersecurity and OSINT, the application of AI in work and learning, and web design. I structure my courses as short modules that include hands-on practice using students’ real-world case studies and daily feedback; I explain complex concepts in simple terms—without fluff or jargon. To support this, I’m systematically educating myself: Google Cybersecurity, Cisco, Palo Alto Cybersecurity Foundation, Prometheus OSINT, EPAM AI-tools for Education, Google AI Academy, and Moodle 4.0—administration and functionality."
+      "en": "My focus is on what’s relevant right now: cybersecurity and OSINT, the application of AI in work and learning, and web design. I structure my courses as short modules that include hands-on practice using students’ real-world case studies and daily feedback; I explain complex concepts in simple terms — without fluff or jargon. To support this, I’m systematically educating myself: Google Cybersecurity, Cisco, Palo Alto Cybersecurity Foundation, Prometheus OSINT, EPAM AI-tools for Education, Google AI Academy, and Moodle 4.0 — administration and functionality."
+    },
+    "certificates[0].title": {
+      "uk": "ШІ для бізнесу 2.0",
+      "en": "AI for Business 2.0"
+    },
+    "certificates[0].issuer": {
+      "uk": "Google · Міністерство економіки та довкілля України · edera",
+      "en": "Google · Ministry of Economy and Environment of Ukraine · edera"
+    },
+    "certificates[1].title": {
+      "uk": "Штучний інтелект — асистент вчителя у новому навчальному році",
+      "en": "Artificial Intelligence — A Teacher's Assistant in the New School Year"
+    },
+    "certificates[1].issuer": {
+      "uk": "ТОВ Видавництво «Ранок»",
+      "en": "\"Ranok\" Publishing House, LLC"
+    },
+    "certificates[2].title": {
+      "uk": "Штучний інтелект у працевлаштуванні та професійній діяльності: від основ до практичного застосування",
+      "en": "Artificial Intelligence in Employment and Professional Practice: From the Basics to Practical Applications"
+    },
+    "certificates[2].issuer": {
+      "uk": "Центр підвищення кваліфікації Служби зайнятості",
+      "en": "Employment Service Training Center"
+    },
+    "certificates[3].title": {
+      "uk": "Цифрові інструменти в роботі педагога професійної освіти",
+      "en": "Digital Tools in the Work of a Vocational Education Teacher"
+    },
+    "certificates[3].issuer": {
+      "uk": "Державна служба зайнятості · Державний центр зайнятості",
+      "en": "State Employment Service · State Employment Center"
+    },
+    "certificates[11].title": {
+      "uk": "Академія ШІ для освітян",
+      "en": "AI Academy for Educators"
+    },
+    "certificates[11].issuer": {
+      "uk": "Google / Академія цифрового розвитку",
+      "en": "Google / Digital Development Academy"
+    },
+    "certificates[13].title": {
+      "uk": "OSINT — розвідка з відкритих джерел та інфобезпека",
+      "en": "OSINT — Open-Source Intelligence and Information Security"
+    },
+    "certificates[14].title": {
+      "uk": "Фактчек: довіряй-перевіряй",
+      "en": "Fact Check: Trust, but Verify"
+    },
+    "certificates[15].title": {
+      "uk": "Google Cybersecurity — спеціалізація (8 курсів)",
+      "en": "Google Cybersecurity — Specialization (8 courses)"
+    },
+    "certificates[16].title": {
+      "uk": "Кібербезпека для освітян — просунутий рівень для тренерів",
+      "en": "Cybersecurity for Educators — Advanced Level for Trainers"
+    },
+    "certificates[17].title": {
+      "uk": "Кібербезпека для освітян",
+      "en": "Cybersecurity for Educators"
+    },
+    "certificates[20].title": {
+      "uk": "Основи кібербезпеки для бізнесу",
+      "en": "Cybersecurity Basics for Businesses"
+    },
+    "certificates[21].title": {
+      "uk": "Створюємо електронний навчальний контент в Articulate",
+      "en": "Creating Digital Learning Content in Articulate"
+    },
+    "certificates[21].issuer": {
+      "uk": "GIZ (Німеччина) & Техноматика",
+      "en": "GIZ (Germany) & Technomatica"
+    },
+    "certificates[22].title": {
+      "uk": "Адміністрування Moodle 4.0",
+      "en": "Moodle 4.0 Administration"
+    },
+    "certificates[23].title": {
+      "uk": "Опанування функціоналу Moodle 4.0",
+      "en": "Mastering the Features of Moodle 4.0"
     }
   },
   "maps": {
