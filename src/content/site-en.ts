@@ -70,7 +70,7 @@ export const siteEn = {
     },
     {
       k: "Reviews",
-      v: "50+ positive · 2025–2026",
+      v: "57 positive · 2025–2026",
     },
   ],
   reviewStats: [
