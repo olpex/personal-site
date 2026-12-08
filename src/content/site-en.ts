@@ -76,7 +76,7 @@ export const siteEn = {
   reviewStats: [
     {
       k: "2025–2026",
-      v: "56 positive reviews",
+      v: "57 positive reviews",
     },
     {
       k: "5 areas",
