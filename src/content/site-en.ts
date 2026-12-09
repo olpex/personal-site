@@ -72,6 +72,10 @@ export const siteEn = {
       k: "Reviews",
       v: "57 positive · 2025–2026",
     },
+    {
+      k: "Subscribers",
+      v: "252 on YouTube",
+    },
   ],
   reviewStats: [
     {
