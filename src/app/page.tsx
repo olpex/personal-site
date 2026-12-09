@@ -280,7 +280,7 @@ function Hero() {
             й закриває порожнечу в лівій колонці.
             Числові факти анімуються лічильником від 0 до значення
             (від 1, як просили) — легка затримка для кожного наступного. */}
-        <dl className="reveal order-4 lg:order-none grid grid-cols-2 gap-x-4 gap-y-7 border-t border-line pt-8 sm:grid-cols-5 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-end">
+        <dl className="reveal order-4 lg:order-none grid grid-cols-2 gap-x-4 gap-y-7 border-t border-line pt-8 sm:grid-cols-5 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr] lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-end">
           {s.facts.map((fact, idx) => {
             /* «50+» — число і знак окремо: «+» показуємо лише коли
                лічильник дійшов до кінця, інакше він блимав би біля
@@ -304,7 +304,7 @@ function Hero() {
                     </span>
                   </dd>
                 ) : (
-                  <dd className="mt-2.5 text-balance text-sm font-semibold leading-snug text-ink-soft">
+                  <dd className="mt-2.5 whitespace-pre-line text-balance text-sm font-semibold leading-snug text-ink-soft">
                     {fact.v}
                   </dd>
                 )}
