@@ -280,7 +280,7 @@ function Hero() {
             й закриває порожнечу в лівій колонці.
             Числові факти анімуються лічильником від 0 до значення
             (від 1, як просили) — легка затримка для кожного наступного. */}
-        <dl className="reveal order-4 lg:order-none grid grid-cols-2 gap-x-6 gap-y-7 border-t border-line pt-8 sm:grid-cols-4 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-end">
+        <dl className="reveal order-4 lg:order-none grid grid-cols-2 gap-x-6 gap-y-7 border-t border-line pt-8 sm:grid-cols-3 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-end">
           {s.facts.map((fact, idx) => {
             /* «50+» — число і знак окремо: «+» показуємо лише коли
                лічильник дійшов до кінця, інакше він блимав би біля
@@ -292,7 +292,13 @@ function Hero() {
             const numeric = figureStr ? parseInt(figureStr, 10) : null;
 
             return (
-              <div key={fact.k}>
+              <div
+                key={fact.k}
+                /* «Категорія» — найдовший текст, тож займає дві колонки.
+                   Разом із рештою чотирьох це рівно 6 клітинок: на
+                   мобільному 3 ряди по 2, на sm+ — 2 ряди по 3, без дірок. */
+                className={idx === 0 ? "col-span-2" : undefined}
+              >
                 <dt className="label">{fact.k}</dt>
                 {numeric !== null ? (
                   <dd className="mt-2.5">
