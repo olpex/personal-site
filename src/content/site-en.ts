@@ -58,7 +58,7 @@ export const siteEn = {
   facts: [
     {
       k: "Category",
-      v: "Highest-category specialist · master's degree",
+      v: "Higher category, master's degree",
     },
     {
       k: "Projects",
