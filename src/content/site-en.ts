@@ -74,7 +74,7 @@ export const siteEn = {
     },
     {
       k: "Subscribers",
-      v: "252 on YouTube",
+      v: "253 on YouTube",
     },
   ],
   reviewStats: [
