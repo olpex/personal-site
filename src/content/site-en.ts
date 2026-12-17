@@ -70,7 +70,7 @@ export const siteEn = {
     },
     {
       k: "Reviews",
-      v: "57 positive · 2025–2026",
+      v: "58 likes · 2025–2026",
     },
     {
       k: "Subscribers",
@@ -80,7 +80,7 @@ export const siteEn = {
   reviewStats: [
     {
       k: "2025–2026",
-      v: "57 positive reviews",
+      v: "58 positive reviews",
     },
     {
       k: "5 areas",
