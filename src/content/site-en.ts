@@ -70,7 +70,7 @@ export const siteEn = {
     },
     {
       k: "Reviews",
-      v: "58 likes · 2025–2026",
+      v: "58 positive · 2025–2026",
     },
     {
       k: "Subscribers",
